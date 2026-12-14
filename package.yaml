@@ -1,5 +1,13 @@
 schema: v0.0.0
 info:
   description: "Demo - four formats, one of them written here"
-  version: v0.0.2
-  validation_sha256: 60f63870b75a5bb28c7f86f2afc78400319a2163c19ff37a527d9b210b295487
+  version: v0.1.0
+  requires:
+    freeports.plugin: "2.0"
+    freeports-dev.formats_repo: "2.0"
+    freeports-validate.grants: "1.0"
+  validation_sha256: 701fdb5d12a9fbdae671349a9cdb822175ab71ddd64a0f1fd74aafa3dcf07280
+sha256:
+  content: f1a5b686abe471dfe33f2321d07436a41e544ce4d9d53011f9048751499fc689
+  metadata: 2c91e4b49142ad6dabb52769b65eba7ffdc63737fed45e3ae12ccf539afe34e0
+  tests: 5990938dbd7e4c920f42f3282b015a2c4f690a32727ce9574c36fd9852046f9f

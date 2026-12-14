@@ -1,5 +1,5 @@
-ID,Algorithm flags,Column tolerance,Row tolerance,Interpret quantity as float,Interpret cost and value as int,Geometrical indexing,Interpret dash as zero,Remove from fund,Collapse,Collapse direction,Collapse algorithm,Quantity in name
-AMUNDI-IT24(investments)/0,,,,TRUE,FALSE,,,,,,,
-DANSKEINVEST-EN24,,,,,,,MARKET_VALUE | PERC_NET_ASSETS,\s*[*]*\s*$,0,up,,
-AMUNDI-EN24,,,,,,,MARKET_VALUE,,1 | 5,down,,
-BLACKROCK-EN25,,,,,,,,\(continued\),2 | 7,up,,
+ID,Column tolerance,Row tolerance,Quantity cast,Amount cast,Dash as zero,Remove from fund,Collapse columns,Collapse,Quantity in name,Company columns,Warn outside company columns
+AMUNDI-IT24(investments)/0,,,float,float,,,,,,0 | 1,FALSE
+DANSKEINVEST-EN24,,,,,MARKET_VALUE | PERC_NET_ASSETS,\s*[*]*\s*$,0,up,,0,FALSE
+AMUNDI-EN24,,,,,MARKET_VALUE,,1 | 5,,,1 | 5,FALSE
+BLACKROCK-EN25,,,,,,\(continued\),2 | 7,up,,2 | 7,

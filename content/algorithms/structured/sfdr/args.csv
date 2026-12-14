@@ -1,4 +1,4 @@
-ID,Language,Product joined,Product prepend
+ID,Language,Product column,Product column prepend
 DANSKEINVEST-EN24(sfdr_classification),ENGLISH,,
 AMUNDI-EN24(sfdr_classification),ENGLISH,TRUE,
 AMUNDI-IT24(sfdr_classification),ITALIAN,TRUE,

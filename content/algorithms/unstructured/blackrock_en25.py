@@ -1,107 +1,28 @@
-"""The two readings of BLACKROCK-EN25 that configuration cannot do.
+"""The reading of BLACKROCK-EN25 that configuration cannot do.
 
-Four of this format's six data are configuration: the holdings, the management company and the
-statement of net assets are rows of the ``structured`` tables, and the SFDR annex is a
-``semistructured`` block. This module exists for the other two, and the reasons are worth stating,
-because "it needed Python" is the sentence a format author should always be able to replace with
-one that says *what* needed it.
-
-Why the table of sub-delegations is not a row
----------------------------------------------
-Note 16 of the financial statements (p92) is the only page of the report that ties a delegate to a
-sub-fund. It writes it as a table — ``Fund name`` beside ``Sub-Investment Managers`` — and the
-``table`` reader of the engine's ``inv_managers`` filter reads exactly that shape, asking only for
-its blocks on a grid: ``table-row`` and ``table-col`` in the metadata, which are the keys it
-defaults to.
-
-Of the two levels above, only the ``structured`` ``investments`` row produces such a grid, and it
-cannot be borrowed here. That row always builds **three** pipes — the grid, the sub-fund's name and
-the currency statement — and the last two have nothing to read on a page of notes: their cells are
-empty, an empty selection takes every line, and the pipe keeps the first. Note 16 would therefore
-publish ``FUND_NAME: "90"`` and ``CURRENCY_STATEMENT: "90"``, the printed page number, as results of
-this pipeline. A grid of its own costs fifteen lines and claims nothing it has not read.
-
-The join, which ``Collapse`` would have done
---------------------------------------------
-One of the six names is too long for its column and wraps, so ``iShares Emerging Markets Government
-Bond Advanced Index Fund `` and ``(IE)`` arrive as two rows of the first column. They are joined
-with **nothing** between them, because the generator leaves the space at the end of the first
-piece — the same rule, and the same reason, as the engine's own collapse.
-
-A row carrying only a manager is not joined but **continued**: two of the six sub-funds have two
-delegates each, and the second sits on a row of its own with the fund column left empty, the way
-a table writes a cell spanning two rows. Repeating the fund there is reading the layout, which is
-where `R23` puts it — and without it those two sub-funds keep their first delegate and lose their
-second, silently: measured, `BlackRock (Singapore) Limited` disappeared from the output of
-`iShares Global Aggregate 1-5 Year Bond Index Fund (IE)` altogether.
+The extraction of four of this format's five data is configuration: the holdings, the management
+company and the statement of net assets are rows of the ``structured`` tables, and the SFDR annex is
+a ``semistructured`` block. This module exists for the fifth, the ESG indicators, and for one
+peculiarity of the report: its amounts are printed **in thousands** (``'000``), so the holdings' and
+the statement's deserializers scale them back. The reason is worth stating each time, because "it
+needed Python" is the sentence a format author should always be able to replace with one that says
+*what* needed it.
 """
 
 from freeports.core import PdfBlock, Pipeline
 from freeports.utils.pdf_extract import (
     PdfLineSelection,
-    get_table_coordinates,
     pdflines_from_pagedict,
 )
 from freeports.output import FundAssets
 from freeports.standard_funcs.deserialize import DeserializerInvestmentStandard, DeserializerFundStandard, DeserializerAssetsStandard
-from freeports.utils.deserialize import to_int, to_date_with_en_month
-#: The table's body: the ordinary face, between its own header and the sentence that closes it.
-#:
-#: Both bounds are lines of the page and neither is an ordinate, because the page carries the same
-#: face above the table (the list of related parties) and below it (two paragraphs of prose). The
-#: left bound is a number and it is measured: the table's columns begin at ``x=32.8`` and the prose
-#: at ``x=28.8``, so ``30`` separates them — the only abscissa in this format, and it is here
-#: because the sentence that closes the table is the second paragraph, not the first.
-_BODY = PdfLineSelection(font="arialmt", font_size=(8.4, 8.6)) & PdfLineSelection.area_from_bounds(
-    x0=30.0,
-    y0=PdfLineSelection(font="arial-boldmt", font_size=(8.4, 8.6), text="^Fund name$"),
-    x1=1e6,
-    y1=PdfLineSelection(text="^The Investment Manager will arrange"),
-)
-
-#: The block type the ``inv_managers`` filter is pointed at, in ``args/text_filter.yaml``.
-BLOCK_TYPE = "DELEGATION_ROW"
-
-
-def _cells(page):
-    """The table's cells, keyed by ``(row, column)``, with every wrapped name reunited."""
-    lines = _BODY.select(pdflines_from_pagedict(page))
-    cells = {}
-    for (row, col), line in zip(get_table_coordinates(lines), lines):
-        cells[(row, col)] = cells.get((row, col), "") + line.text
-
-    joined, previous, fund = {}, None, None
-    for row in sorted({row for row, _ in cells}):
-        columns = sorted(col for r, col in cells if r == row)
-        # A row holding nothing but the first column is the tail of the name above it.
-        if columns == [0] and previous is not None:
-            joined[(previous, 0)] += cells[(row, 0)]
-            fund = joined[(previous, 0)]
-            continue
-        for col in columns:
-            joined[(row, col)] = cells[(row, col)]
-        # A row holding no name continues the sub-fund of the row above: a cell spanning two rows.
-        if 0 in columns:
-            fund = cells[(row, 0)]
-        elif fund is not None:
-            joined[(row, 0)] = fund
-        previous = row
-    return joined
-
-
-def delegations(page):
-    """One block per cell of note 16's table, on the grid the ``table`` reader walks."""
-    return [
-        PdfBlock(BLOCK_TYPE, {"table-row": row, "table-col": col}, text)
-        for (row, col), text in sorted(_cells(page).items())
-    ]
 
 
 # ----------------------------------------------------------------------------------------------
 # The ESG indicators
 # ----------------------------------------------------------------------------------------------
-# Why the indicators are not a `dated_rows` row either
-# ----------------------------------------------------
+# Why the indicators are not a `dated_rows` row
+# ---------------------------------------------
 # The reader is general enough -- it keeps the blocks whose `series` and `column` are the ones
 # asked for, takes the block's text as the value and its `indicator` metadata as the name -- but
 # nothing in the two levels above produces blocks carrying those three keys. They pair a value
@@ -223,14 +144,16 @@ def indicators(page):
 #: name, so this module supplies a ``pdf_extract`` alone for each of its two.
 d=DeserializerInvestmentStandard()
 def deserialize(txt_blk):
+    """A holding, its market value scaled from the report's thousands to units."""
     i=d(txt_blk)
     if i is not None:
         i.market_value = i.market_value * 1000
     return i
 
 
-da=DeserializerAssetsStandard(to_int,date_converter=to_date_with_en_month)
+da=DeserializerAssetsStandard("int", date_cast="en_month")
 def deserialize_assets(txt_blk):
+    """The statement of net assets, its three amounts scaled from thousands to units."""
     a=da(txt_blk)
     if a is not None:
         tot_assets = a.tot_assets * 1000
@@ -251,6 +174,5 @@ pipelines = {
     # The statement's extraction and filter are the structured row in `fund_assets/args.csv`; its
     # partial-pipes row leaves the deserializer to this module, which reads the '000 amounts.
     "fund_assets": Pipeline(deserialize=deserialize_assets),
-    # "inv_managers": Pipeline(pdf_extract=delegations),
     "esg_indicators": Pipeline(pdf_extract=indicators),
 }

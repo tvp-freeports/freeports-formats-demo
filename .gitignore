@@ -20,3 +20,6 @@ __pycache__/
 # than into its output directory. Ignored so that turning the verbosity up is not also a dirty
 # branch.
 freeports.log.jsonl
+
+# The environment `make venv` creates from requirements.txt: built again in a minute.
+/venv/

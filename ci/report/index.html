@@ -47,16 +47,16 @@ code { font-size: .9em; overflow-wrap: anywhere; }
 <section data-panel="summary"><table><thead><tr><th>Metric</th><th>Measured</th><th>Minimum</th><th>Verdict</th></tr></thead><tbody>
 <tr><td><code>tests.formats.integration</code></td><td class="n">100.0 %</td><td class="n">100.0 %</td><td><span class="state-pass">pass</span></td></tr>
 <tr><td><code>tests.formats.single_page</code></td><td class="n">100.0 %</td><td class="n">100.0 %</td><td><span class="state-pass">pass</span></td></tr>
-<tr><td><code>docs.python</code></td><td class="n">86.1 %</td><td class="n">81.0 %</td><td><span class="state-pass">pass</span></td></tr>
-<tr><td><code>lint.python</code></td><td class="n">9.992</td><td class="n">9.900</td><td><span class="state-pass">pass</span></td></tr>
+<tr><td><code>docs.python</code></td><td class="n">100.0 %</td><td class="n">95.0 %</td><td><span class="state-pass">pass</span></td></tr>
+<tr><td><code>lint.python</code></td><td class="n">10.000</td><td class="n">9.980</td><td><span class="state-pass">pass</span></td></tr>
 <tr><td><code>grants.coverage</code></td><td class="n">100.0 %</td><td class="n">100.0 %</td><td><span class="state-pass">pass</span></td></tr>
 <tr><td><code>grants.keys_online</code></td><td class="n">100.0 %</td><td class="n">100.0 %</td><td><span class="state-pass">pass</span></td></tr>
 </tbody></table></section>
 <section data-panel="thresholds" hidden><table><thead><tr><th>Metric</th><th>Minimum</th><th>Measured</th><th>Cost</th><th>What it measures</th></tr></thead><tbody>
 <tr><td><code>tests.formats.integration</code></td><td class="n">100.0 %</td><td class="n">100.0 %</td><td>fast</td><td>Documents whose whole-document test exists at all.</td></tr>
 <tr><td><code>tests.formats.single_page</code></td><td class="n">100.0 %</td><td class="n">100.0 %</td><td>fast</td><td>Documents carrying at least one page with the whole fixture triple.</td></tr>
-<tr><td><code>docs.python</code></td><td class="n">81.0 %</td><td class="n">86.1 %</td><td>fast</td><td>Public Python objects carrying a docstring.</td></tr>
-<tr><td><code>lint.python</code></td><td class="n">9.900</td><td class="n">9.992</td><td>fast</td><td>Ruff violations scored out of ten.</td></tr>
+<tr><td><code>docs.python</code></td><td class="n">95.0 %</td><td class="n">100.0 %</td><td>fast</td><td>Public Python objects carrying a docstring.</td></tr>
+<tr><td><code>lint.python</code></td><td class="n">9.980</td><td class="n">10.000</td><td>fast</td><td>Ruff violations scored out of ten.</td></tr>
 <tr><td><code>grants.coverage</code></td><td class="n">100.0 %</td><td class="n">100.0 %</td><td>slow</td><td>Files covered by a methodology grant.</td></tr>
 <tr><td><code>grants.keys_online</code></td><td class="n">100.0 %</td><td class="n">100.0 %</td><td>slow</td><td>Granters&#x27; keys published on the configured key server.</td></tr>
 </tbody></table></section>
@@ -65,18 +65,15 @@ code { font-size: .9em; overflow-wrap: anywhere; }
 <tr><td><code>tests.formats.single_page</code></td><td><code>AMUNDI-IT24</code></td><td class="n">5 pages: 2, 20, 21, 559, 739</td></tr>
 <tr><td><code>tests.formats.single_page</code></td><td><code>BLACKROCK-EN25</code></td><td class="n">8 pages: 37, 42, 230, 731, 1226, 1227, 1249, 1250</td></tr>
 <tr><td><code>tests.formats.single_page</code></td><td><code>AMUNDI-EN24</code></td><td class="n">9 pages: 7, 8, 9, 44, 360, 361, 510, 777, +1 more</td></tr>
-<tr><td><code>docs.python</code></td><td><code>templates.carryover.page.PageCarryover</code></td><td class="n">50.0 %</td></tr>
-<tr><td><code>docs.python</code></td><td><code>algorithms.unstructured.blackrock_en25</code></td><td class="n">60.0 %</td></tr>
-<tr><td><code>docs.python</code></td><td><code>templates.sfdr.annex.Annex</code></td><td class="n">80.0 %</td></tr>
 <tr><td><code>docs.python</code></td><td><code>algorithms.unstructured.amundi_en24</code></td><td class="n">100.0 %</td></tr>
+<tr><td><code>docs.python</code></td><td><code>algorithms.unstructured.blackrock_en25</code></td><td class="n">100.0 %</td></tr>
 <tr><td><code>docs.python</code></td><td><code>algorithms.unstructured.danskeinvest_en24</code></td><td class="n">100.0 %</td></tr>
 <tr><td><code>docs.python</code></td><td><code>templates.carryover</code></td><td class="n">100.0 %</td></tr>
 <tr><td><code>docs.python</code></td><td><code>templates.carryover.page</code></td><td class="n">100.0 %</td></tr>
+<tr><td><code>docs.python</code></td><td><code>templates.carryover.page.PageCarryover</code></td><td class="n">100.0 %</td></tr>
 <tr><td><code>docs.python</code></td><td><code>templates.sfdr</code></td><td class="n">100.0 %</td></tr>
 <tr><td><code>docs.python</code></td><td><code>templates.sfdr.annex</code></td><td class="n">100.0 %</td></tr>
-<tr><td><code>docs.python</code></td><td><code>templates.sfdr.declared</code></td><td class="n">100.0 %</td></tr>
-<tr><td><code>docs.python</code></td><td><code>templates.sfdr.product</code></td><td class="n">100.0 %</td></tr>
-<tr><td><code>lint.python</code></td><td><code>F401</code></td><td class="n">1</td></tr>
+<tr><td><code>docs.python</code></td><td><code>templates.sfdr.annex.Annex</code></td><td class="n">100.0 %</td></tr>
 <tr><td><code>grants.coverage</code></td><td><code>basic check</code></td><td class="n">1.0 %</td></tr>
 </tbody></table></section>
 

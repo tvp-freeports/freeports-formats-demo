@@ -17,18 +17,15 @@ The detail each measurement already carries, worst first: the files that pull a 
 | `tests.formats.single_page` | `AMUNDI-IT24` | 5 pages: 2, 20, 21, 559, 739 |
 | `tests.formats.single_page` | `BLACKROCK-EN25` | 8 pages: 37, 42, 230, 731, 1226, 1227, 1249, 1250 |
 | `tests.formats.single_page` | `AMUNDI-EN24` | 9 pages: 7, 8, 9, 44, 360, 361, 510, 777, +1 more |
-| `docs.python` | `templates.carryover.page.PageCarryover` | 50.0 % |
-| `docs.python` | `algorithms.unstructured.blackrock_en25` | 60.0 % |
-| `docs.python` | `templates.sfdr.annex.Annex` | 80.0 % |
 | `docs.python` | `algorithms.unstructured.amundi_en24` | 100.0 % |
+| `docs.python` | `algorithms.unstructured.blackrock_en25` | 100.0 % |
 | `docs.python` | `algorithms.unstructured.danskeinvest_en24` | 100.0 % |
 | `docs.python` | `templates.carryover` | 100.0 % |
 | `docs.python` | `templates.carryover.page` | 100.0 % |
+| `docs.python` | `templates.carryover.page.PageCarryover` | 100.0 % |
 | `docs.python` | `templates.sfdr` | 100.0 % |
 | `docs.python` | `templates.sfdr.annex` | 100.0 % |
-| `docs.python` | `templates.sfdr.declared` | 100.0 % |
-| `docs.python` | `templates.sfdr.product` | 100.0 % |
-| `lint.python` | `F401` | 1 |
+| `docs.python` | `templates.sfdr.annex.Annex` | 100.0 % |
 | `grants.coverage` | `basic check` | 1.0 % |
 
 <!-- freeports-dev:end -->

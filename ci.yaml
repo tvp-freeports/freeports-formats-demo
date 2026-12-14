@@ -11,7 +11,8 @@ branches:
   # A missed threshold, a failing suite, a figure nobody could measure, or a fingerprint that moved
   # without a version bump refuses the commit.
   prod: [main, master, "release/*"]
-  # Everything is measured and reported; nothing refuses the commit. Day-to-day work happens here.
+  # Everything is measured and reported; only a suite in `enforced_on_dev` that failed refuses.
+  # Day-to-day work happens here.
   dev: [dev]
   # The hook does nothing at all.
   off: [experimental, "wip/*", "spike/*"]
@@ -19,6 +20,17 @@ branches:
   default: dev
 
 keyserver: https://keys.openpgp.org
+
+# The exception to "a dev branch only reports": these suites refuse a dev commit too when they fail
+# at it. The per-page suite runs at every commit and compares each page with its frozen reference
+# output, so a red one means an output moved that nobody regenerated — a regression on another page,
+# or a reference forgotten. Only a failure refuses; a suite not run or stale stays a notification.
+#
+# To commit a failure on purpose (a format still being written):
+#   FREEPORTS_CI_ALLOW_BROKEN=1 git commit ...
+# The hook still runs and the failure is recorded as forced. `allow_broken: true` here would do the
+# same for every commit on every dev branch, which is rarely what anybody means.
+enforced_on_dev: [formats.single_page]
 
 # Seed a minimum only at a figure you have actually measured, never at one you would like to reach.
 # A threshold above the baseline refuses the first commit made under it, and then it is the gate
@@ -31,11 +43,13 @@ keyserver: https://keys.openpgp.org
 #
 # A metric named nowhere here is reported and gates nothing, which is the right state for one
 # nobody has decided about yet.
+#
+# Re-measured on 2026-12-14. `docs.python` and `lint.python` keep a margin of one: at 30 public
+# objects one missing docstring is 96.7 %, and at 862 lines one ruff finding costs 0.012.
 thresholds:
   tests.formats.integration: 100                  # measured 100 % (4/4 documents)
   tests.formats.single_page: 100                  # measured 100 % (4/4 documents)
-  docs.python: 81                                 # measured 91.2 % (31/34 public objects)
-  lint.python: 9.9                                # measured 9.992 (1 ruff violation / 1 186 lines)
-  grants.coverage: 100                            # measured 100 % (142/142 files granted)
+  docs.python: 95                                 # measured 100 % (30/30 public objects)
+  lint.python: 9.98                               # measured 10.000 (0 ruff findings / 862 lines)
+  grants.coverage: 100                            # a policy, not a measure: prod is fully granted
   grants.keys_online: 100                         # measured 100 % (1/1 granter's key published)
-

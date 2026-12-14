@@ -4,7 +4,8 @@
 # `.githooks/`, which `make githooks` sets up.
 #
 # Four gates, cheapest first:
-#   1. the `freeports-dev` environment must be active (the tests open PDFs through PyMuPDF);
+#   1. the commands the gate runs, `freeports-dev` and `ruff`, must be in the repository's
+#      `venv/freeports-dev/` or on the PATH;
 #   2. the branch's class — on an `off` branch this hook does nothing at all;
 #   3. no non-ASCII filenames may be added;
 #   4. `make pre-commit` — an alias of `make ci-fast`: the linter, the per-page suite, the fast
@@ -38,23 +39,51 @@
 # **What refuses, and on which branch.** `ci.yaml` at the root puts every branch in one of three
 # classes. On `prod` a missed threshold, a failing suite, a figure nobody could measure, or a
 # `validation_sha256` that moved without `info.version` moving refuses the commit. On `dev` all of
-# that is measured and reported and nothing is refused — the Makefile's gates run the suites and the
-# grant checks in a mode that records rather than raises, precisely so that this decision is
-# `ci-check`'s alone. On `off` this hook returns immediately. `freeports-dev branch-class` prints the
+# that is measured and reported, and only one thing refuses: a suite `enforced_on_dev` names (the
+# per-page suite) that failed at this commit — `FREEPORTS_CI_ALLOW_BROKEN=1 git commit` lets that
+# through on purpose, recorded as forced. The Makefile's gates run the suites and the grant checks
+# in a mode that records rather than raises, precisely so that this decision is `ci-check`'s alone.
+# On `off` this hook returns immediately. `freeports-dev branch-class` prints the
 # class you are on and the rule that put you there; run it first when this hook does something you
 # did not expect.
 #
 # Note that everything below sees the *working tree*, not the staged snapshot: a commit of a subset
 # of your changes is checked against everything you have on disk.
 
-if [ "$(basename "${VIRTUAL_ENV:-}")" != "freeports-dev" ] && [ "${CONDA_DEFAULT_ENV:-}" != "freeports-dev" ]; then
-    echo "You have to activate \`freeports-dev\` environment to commit" 1>&2
-    echo "In order to do so, execute one of the following:" 1>&2
-    echo "  - venv  →  source venv/freeports-dev/bin/activate" 1>&2
-    echo "            (Windows: source venv/freeports-dev/Scripts/activate)" 1>&2
-    echo "  - conda →  conda activate freeports-dev" 1>&2
-    exit 1
+# **Which commands, not which environment.** This repository *uses* `freeports-dev`; it does not
+# develop it. Requiring a virtualenv by name is right in the engine, where the command itself is
+# being written and an environment nobody can reproduce would make its tests mean nothing. Here the
+# command only has to be there: in the environment `make venv` creates here, which comes first when
+# it exists; or installed with pipx, with `pip install --user`, from a
+# distribution's package, or from an activated environment, it runs the same gate. What does decide
+# whether a commit's measurements can be reproduced is written down already, in the manifest's
+# `requires` and fingerprints.
+#
+# Without either command nothing below can run, not even the class of the branch, so this refuses:
+# the alternative is a gate that fails half-way and says so in a recipe's error instead of here.
+# The repository's own environment, found from where this file is: git is not needed for it.
+if root_of_hook=$(cd "${0%/*}/.." 2>/dev/null && pwd); then
+    for venv_bin in "$root_of_hook/venv/freeports-dev/bin" "$root_of_hook/venv/freeports-dev/Scripts"; do
+        if [ -d "$venv_bin" ]; then
+            PATH="$venv_bin:$PATH"
+            export PATH
+        fi
+    done
 fi
+
+for command in freeports-dev ruff; do
+    if ! command -v "$command" >/dev/null 2>&1; then
+        echo "$command is not on the PATH, and the commit gate runs it." 1>&2
+        echo "Run \`make venv\`, install the freeports tooling, or activate its environment:" 1>&2
+        echo "  - installed →  pipx install freeports-dev, pip install --user freeports-dev," 1>&2
+        echo "                 or your distribution's package (ruff: the same, or pipx install ruff)" 1>&2
+        echo "  - venv      →  source <engine>/venv/freeports-dev/bin/activate" 1>&2
+        echo "                 (Windows: source <engine>/venv/freeports-dev/Scripts/activate)" 1>&2
+        echo "  - conda     →  conda activate freeports-dev" 1>&2
+        echo "\`make doctor\` lists what is installed and what is missing." 1>&2
+        exit 1
+    fi
+done
 
 # The repository being committed, named outright rather than inherited.
 #
@@ -72,7 +101,7 @@ repo_root=$(git rev-parse --show-toplevel) || exit 1
 # is `dev`, never `off`: the quiet answer is never the default one.
 branch_class=dev
 if command -v freeports-dev >/dev/null 2>&1; then
-    branch_class=$(freeports-dev branch-class --repo "$repo_root" --format json 2>/dev/null \
+    branch_class=$(freeports-dev branch-class --repo "$repo_root" --output-format json 2>/dev/null \
         | sed -n 's/.*"class": *"\([a-z]*\)".*/\1/p')
     branch_class=${branch_class:-dev}
     if [ "$branch_class" = "off" ]; then
@@ -179,21 +208,35 @@ git -C "$repo_root" add -- $refreshed 2>/dev/null \
 # The verdict, and the only thing in this file that refuses.
 #
 # **The branch class decides.** The two steps of the gate that are *meant* to refuse — `ci-check`
-# and the fingerprint rule — already know which branch this is and act accordingly, so on a `dev`
-# branch a failing `make` means something else went wrong: a tool that is not installed, a
-# measurement that crashed, a target that could not read what it needed. That is worth saying
-# loudly and it is not worth refusing a commit over, for exactly the reason the suites are recorded
-# rather than announced — a `dev` branch measures and reports, and `prod` is where nothing may be
-# unknown.
+# and the fingerprint rule — already know which branch this is and act accordingly. On a `prod`
+# branch any failure refuses. On a `dev` branch a failing `make` usually means something else went
+# wrong — a tool that is not installed, a measurement that crashed — and that is said loudly and not
+# refused, because a `dev` branch measures and reports.
 #
-# So the refusal is conditional on the class, and the class alone. Nothing in this file decides
-# anything else.
+# **The exception is a suite `ci.yaml` lists under `enforced_on_dev`.** The per-page suite runs at
+# every commit and compares every page with its frozen reference output, so a red one means an
+# output moved that nobody regenerated: a regression on another page, or a reference forgotten. A
+# notification nobody has to read would let that ride along until prod refused it. The `make` exit
+# status cannot tell that apart from a missing tool, so on dev the verdict is asked of `ci-check`
+# again — a fifth of a second, and only when something failed.
+#
+# Committing a failure on purpose — a format still being written — is
+# `FREEPORTS_CI_ALLOW_BROKEN=1 git commit`, not `--no-verify`: the hook still runs, the failure is
+# still recorded and staged with the report, and `ci-check` says who let it through.
 if [ -n "${gate_status:-}" ]; then
 	if [ "$branch_class" = "prod" ]; then
 		echo 1>&2
 		echo "Commit gate failed — commit refused. Run \`make ci-full\` to see it again, or" 1>&2
 		echo "\`make ci-check\` for just the verdict table. \`make branch-class\` says why this" 1>&2
 		echo "branch enforces rather than reports. Commit with --no-verify if you know better." 1>&2
+		exit 1
+	fi
+	if ! freeports-dev ci-check --repo "$repo_root" >/dev/null 2>&1; then
+		echo 1>&2
+		echo "Commit refused: a suite that ci.yaml enforces on dev branches too failed at this" 1>&2
+		echo "commit (\`make ci-check\` names it). Fix it, or commit the failure on purpose with" 1>&2
+		echo "  FREEPORTS_CI_ALLOW_BROKEN=1 git commit ..." 1>&2
+		echo "which records it as forced." 1>&2
 		exit 1
 	fi
 	echo 1>&2

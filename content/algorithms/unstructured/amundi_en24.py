@@ -143,8 +143,8 @@ def pdf_extract_inv_managers_end(page):
 # **e'** la dichiarazione (`read: named`), e il residuo va a tutti quanti con l'avviso che `R21`
 # impone. Le due pagine si trattano allo stesso modo e **non** si passano il conto — qui il residuo
 # non e' cio' che resta da dividere, e' l'intero insieme dei comparti, e darne una metà a ciascuna
-# pagina scriverebbe una divisione che il documento non fa — e per questo nessuna delle due dichiara
-# `already_assigned`.
+# pagina scriverebbe una divisione che il documento non fa — e per questo sono tutt'e due
+# `inv_managers`, e nessuna `inv_managers_closing`.
 
 
 

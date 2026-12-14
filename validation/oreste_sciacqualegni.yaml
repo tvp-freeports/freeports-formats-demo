@@ -28,7 +28,7 @@ data:
       - path: tests/formats/AMUNDI-EN24/out/investments_managers_to_funds.csv
         sha256: e103bbbdc9c6f4f8bb5975fa4edb5658678da34663bce8e0189b9b7169d166c2
       - path: tests/formats/AMUNDI-EN24/out/.log.csv
-        sha256: c3eabf442dac1f8c4d465e587fab91375d401fccbc4c877b3a65c0eb9fda7bbf
+        sha256: 8c97e2f84bdbf096d92a2cf488d2268ef67a6603bb6901677f7fef38ee18c1d6
       - path: tests/formats/AMUNDI-EN24/pages/esg_indicators/778-pdf_blks.json
         sha256: c53491acbdba066ca89094c18adad51841b36a12c636e8ccebb86bf854e5e65d
       - path: tests/formats/AMUNDI-EN24/pages/esg_indicators/778-results.json
@@ -116,7 +116,7 @@ data:
       - path: tests/formats/AMUNDI-IT24/out/investments_managers_to_funds.csv
         sha256: cc8969f2096d3ad8d57a9add6c9d2d63368fb48aae7fd123033b8682c472f7c4
       - path: tests/formats/AMUNDI-IT24/out/.log.csv
-        sha256: 1656094ee8e3096ed259d2989e5283e5198e428e7a04c9a2c4f93a64545ce961
+        sha256: c2aab26e45cca955bb23054de1c96e4bf3b47e0e34bef20e0328d46acc3d4e01
       - path: tests/formats/AMUNDI-IT24/pages/fund_assets_begin/20-pdf_blks.json
         sha256: aa3bddc4026a56aa99f8ebca738c6ea1045e390a0cf25342d6d0cab4a46f5bc7
       - path: tests/formats/AMUNDI-IT24/pages/fund_assets_begin/20-results.json
@@ -172,7 +172,7 @@ data:
       - path: tests/formats/BLACKROCK-EN25/out/investments_managers_to_funds.csv
         sha256: 61a2fdb4de77e335300c4d00970da1e673c4230703520554c7a3104d80f2e197
       - path: tests/formats/BLACKROCK-EN25/out/.log.csv
-        sha256: a67006fce1bcf28a2ca30698a8f8ea62e0c505be6c4a358d9f5241709b634f74
+        sha256: 44a426ba797ef14e06ed9d72854b2758a2fe739124b970e69a22ac108835f125
       - path: tests/formats/BLACKROCK-EN25/pages/esg_indicators/1227-pdf_blks.json
         sha256: d1d38f7702a467a9807dff23e6f1c85e9b977b4169fd4ad2e99a7d9c24b8926d
       - path: tests/formats/BLACKROCK-EN25/pages/esg_indicators/1227-results.json
@@ -244,7 +244,7 @@ data:
       - path: tests/formats/DANSKEINVEST-EN24/out/investments_managers_to_funds.csv
         sha256: 2e7338a9e530cd7f1bc4492b64388d56eea560ff8ed55b60f698d21c157af708
       - path: tests/formats/DANSKEINVEST-EN24/out/.log.csv
-        sha256: 6f346c7fde582280dbdaa8a62e82d511bfc5fea33ebcf0bc3ad0be6d43379ac8
+        sha256: d88c18225a8fd7517ec88353d7b0748953587c6b7ca33a8d620c248661c4422f
       - path: tests/formats/DANSKEINVEST-EN24/pages/investments/163-pdf_blks.json
         sha256: b84bbc14598e6a5e614d3099ecda3913f5c7ca49265474721e219542e32d91e1
       - path: tests/formats/DANSKEINVEST-EN24/pages/investments/163-results.json
@@ -276,15 +276,15 @@ data:
 sign: |-
   -----BEGIN PGP SIGNATURE-----
 
-  iQGzBAABCgAdFiEECeUG3YZaZKNkufVWEP9oNtnjUgkFAmrTQv4ACgkQEP9oNtnj
-  UglBjAv/dVaU2oCsX3oOHSoLR+YrcjEXvqbtvUqfsByQZWFFSCkqOQRbgS8Smtks
-  FyQcCyP6vkhV0A72q78yRT2cYTf2Ic+NSNY5eYSQuPXZY/geVVDOAqOYUdTPfL6T
-  396D74NJY9Wzw/pBo2W9Yg2jZ1WDmBxMsQVMogf8oeo2zao0R1JGZL7qslXGk3bl
-  pj7eX09heakkfEXRsa+j2Glc4uw751m3/ga47pMcwIvysO+fTYO4wLlR1JiDq0+/
-  Y7OwiW890MvetkLsdZduA5jia+bnN0py28fdjJR12P7Fet+lPNC54m/TMJ5IlY/P
-  RTQmBVTLl8vQ920e/TItldQXtT3ZRAqwLDVM0qCKPW8aKFbaOCuN8FsQjG5mTtuG
-  DkU891hP43eQYwveJ4UkMTO3mlKpQ1QQaFCnC7SewxLcHvnflgxOSv/PPBiBk8A9
-  2oszLU5zqwBhunzgRDcrIzWM7Z23Gvqnr7jQMupOOQHqKV78sr7SiMS3TOI+6OQb
-  LP9/Sdtt
-  =6kW5
+  iQGzBAABCgAdFiEECeUG3YZaZKNkufVWEP9oNtnjUgkFAmsgGy4ACgkQEP9oNtnj
+  Uglu6gv/RrGWMB+qJ7m2pHtPaOgRL5WoEmj+7GsyG7MMRLq1C2IN8IjsNZFQmII3
+  YSz0jIWh5ZdRBc+0vb9SAEgyrg7OwyneQ951pQqZ8hWYK7u/j/2Nhh/LW2O38vK2
+  UmrNTQcm6wC+BJrBFfjXup0s0VdHvIBnsQzLh1JONkClpqtN3cPBK/xXTmokksXA
+  lpFP1I9Q5jBCSm9zQFoiaJQm/v3MScMWd8fS22tziw3y6dKIlTaibQvkwCm5s4T9
+  i/IRegfYVuxFFFf7J8JzOBq3e9Z5zARf1gNByYVVv4ziOtmYhUE3TPeajG9FFexj
+  wax4LPmgFi/XiKdy6zoFJA+d0nGcIuBHF3/MJ/2g4mAO5AoPhPRMiddmtnkdTp69
+  BFnA63InrGJ+wSN8Ow/6ku9emEtJBZI8w6W2QYMFV9bwat5ipQrHQzr04ItRSqrP
+  NAMBKG90Y25Pi+5Tu2lAnkFnejL6Eg6VKoM7qgQBWEuphbn06pq4nvLNcNH6gSSO
+  PY0Jr8us
+  =4IEy
   -----END PGP SIGNATURE-----

@@ -1,10 +1,10 @@
 AMUNDI-IT24(investments):
-  deselection_list:
+  deselect:
     - font: TrebuchetMS
       text: "^ "
-  body_set:
+  body:
     font: TrebuchetMS
-  subfund_set:
+  subfund:
     font: Arial-BoldItalicMT
     area:
       y_max: 60
@@ -17,7 +17,7 @@ AMUNDI-IT24(investments):
   row_tolerance: 0.5
   # `C31` resta aperta, e adesso si sa quanto costa. Su p446 la maturita' di
   # `CATERPILLAR FINANCIAL SERVICES 0.8% 13-11-` va a capo e il `25` finisce da solo nella colonna
-  # dei nomi: `collapse_cols: [0]` la ricompone — la cella c'e' e il `collapse` la chiude — ma su
+  # dei nomi: `collapse: {columns: [0]}` la ricompone — la cella c'e' e il `collapse` la chiude — ma su
   # ventisette prospetti costa **tredici righe** di `investments.csv`, perche' qui le celle che la
   # geometria dice rotte sono spesso due investimenti di fila. E' il caso di cui hai detto «se per
   # fare questo si rompe l'algoritmo, si puo' tenere cosi'».
@@ -178,40 +178,11 @@ AMUNDI-EN24(renaming):
 # and that sub-fund disappears without an error (`R24`).
 BLACKROCK-EN25(sfdr_classification):
   language: ENGLISH
-  product_joined: true
-  band:
-    - Environmental and/or social characteristics
-    - Sustainable investment objective
-    - Sustainable Investment Objective
-
-# Note 16 of the financial statements (p92) is the only page that ties a delegate to a sub-fund,
-# and it is self-sufficient: it names the Investment Manager in its list of related parties and
-# then gives the table of sub-delegations. This pipe reads the first, and the structured
-# `investments` row of the same pipeline reads the table as a grid -- which is what the
-# `inv_managers` `table` reader wants, since `row_key`/`col_key` default to `table-row`/`table-col`.
-#
-# The label is **not bold** on this page, where on p3 it is: a selection by font alone would take
-# nothing. What identifies it is the text and the column (`x_max` short of the values' column),
-# and the value is the only thing to its right.
-BLACKROCK-EN25(inv_managers):
-  # The label wraps -- `Promoter, Investment Manager, Distributor and Securities Lending ` on one
-  # line and `Agent:` on the next -- and it is the **last** line that sits level with the value,
-  # so that is the one to anchor on. Anchoring on the first takes the wrong value: the band
-  # `is_right_of` opens runs from the label's top edge downwards, and the row above is tight
-  # enough that `BlackRock Asset Management Ireland Limited` (the Manager, y 455.6-467.8) still
-  # overlaps it, comes first in reading order, and wins.
-  #
-  # `^Agent:$` is exact, and measured: **one** line on **one** page of 1 261. A page that lost the
-  # wrap would carry no `Agent:` and the pipe would fail the page, which is the safe direction.
-  label:
-    font: arialmt
-    font_size: 8.5
-    text: '^Agent:$'
-  block_type: MANAGEMENT_COMPANY
-  name: investment manager
-  # `right` and not `on_line`: the value is a text object of its own in the second column, not a
-  # fragment of the label's line, so there is nothing to crop with `after`/`before`.
-  where: right
+  product_column:
+    band:
+      - Environmental and/or social characteristics
+      - Sustainable investment objective
+      - Sustainable Investment Objective
 
 # The running head of every page of the disclosure section names the sub-fund it belongs to, in
 # the same capitals the schedule of investments uses. Measured: one line on each of the 33 pages.
